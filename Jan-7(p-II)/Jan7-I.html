@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>January-7(Part-I)</title>
+    <style>
+/*Task-1*/
+.quote-box { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); max-width: 500px; text-align: center; }
+        #quote { font-size: 1.5rem; color: #333; margin-bottom: 1rem; font-style: italic; }
+        #author { font-weight: bold; color: #666; }
+        .loader { color: #007bff; }
+/*Task-2*/
+button { padding: 10px 20px; margin: 5px; cursor: pointer; border: 1px solid #ccc; transition: color 0.3s ease; }
+  /*Task-3*/
+    input { padding: 10px; font-size: 16px; border: 2px solid #007bff; border-radius: 4px; outline: none; }
+        p { margin-top: 20px; font-size: 1.2rem; color: #333; }
+        .count-num { font-weight: bold; color: #007bff; }
+/*Task-5*/
+ .underlined {
+            text-decoration: underline;
+            text-decoration-thickness: 2px; 
+            text-underline-offset: 4px;
+        }
+        
+        p {
+            font-family: sans-serif;
+            font-size: 1.2rem;
+            transition: all 0.3s ease; 
+        }
+/*Task-6*/
+section { padding: 20px; border: 1px solid #ddd; margin-bottom: 10px; }
+        .controls { margin-bottom: 20px; }
+/*Task-7*/
+ .input-group { margin-bottom: 10px; }
+        input { padding: 8px; font-size: 1rem; width: 300px; }
+        .counter { font-size: 0.9rem; color: #555; }
+/*Task-8*/
+  .display-box {
+            text-align: center;
+            padding: 2rem;
+            border: 2px solid #38bdf8;
+            border-radius: 12px;
+            background: #1e293b;
+        }
+        #width-value {
+            font-size: 3rem;
+            font-weight: bold;
+            color: white;
+        }
+
+    </style>
+</head>
+<body>
+    <h3>Task-1</h3>
+    <div class="quote-box">
+        <p id="quote" class="loader">Fetching inspiration...</p>
+        <p id="author"></p>
+        <button onclick="fetchQuote()" style="margin-top: 20px; cursor: pointer; padding: 10px 20px; border-radius: 5px; border: none; background: #007bff; color: white;">New Quote</button>
+    </div>
+    <script>
+        async function fetchQuote() {
+            const quoteEl = document.getElementById('quote');
+            const authorEl = document.getElementById('author');
+            try {
+                const response = await fetch('dummyjson.com');
+                const data = await response.json();
+                quoteEl.innerText = `"${data.quote}"`;
+                authorEl.innerText = `— ${data.author}`;
+                quoteEl.classList.remove('loader');
+            } catch (error) {
+                quoteEl.innerText = "Failed to load quote. Please try again.";
+                console.error("Error fetching quote:", error);
+            }
+        }
+        window.onload = fetchQuote;
+    </script><hr>
+    <h3>Task-2</h3>    
+    <h3>Click any button to change its specific color:</h3>
+    <button onclick="changeMyColor(this)">Button 1</button>
+    <button onclick="changeMyColor(this)">Button 2</button>
+    <button onclick="changeMyColor(this)">Button 3</button>
+    <script>
+        function changeMyColor(element) {
+           const randomColor = '#' + Math.floor(Math.random()*16777215).toString(16);
+            element.style.color = randomColor;
+            console.log(`Changed color of: ${element.innerText} to ${randomColor}`);
+        }
+    </script><hr>
+    <h3>Task-3</h3>
+      <label for="clickInput">Click into this field:</label><br><br>
+    <input type="text" id="clickInput" placeholder="Click me...">    
+    <p>Input clicked <span id="displayCount" class="count-num">0</span> times.</p>
+    <script>
+        let clickCount = 0;
+        const inputField = document.getElementById('clickInput');
+        const display = document.getElementById('displayCount');
+        inputField.addEventListener('click', () => {
+            clickCount++; 
+            display.textContent = clickCount; 
+            console.log(`Input clicked: ${clickCount} times`);
+        });
+    </script><hr>
+    <h3>Task-4</h3>
+     <p>Current Hour (24h): <span id="hour"></span></p>
+    <script>
+        const now = new Date();
+        document.getElementById('hour').textContent = now.getHours();
+    </script><hr>
+    <h3>Task-5</h3>
+    <p id="targetText">Click the button to toggle my underline.</p>
+    <button id="toggleBtn">Toggle Underline</button>
+    <script>
+        const text = document.getElementById('targetText');
+        const btn = document.getElementById('toggleBtn');
+        btn.addEventListener('click', () => {
+            text.classList.toggle('underlined');
+        });
+    </script><hr>
+    <h3>Task-6</h3>
+    <div class="controls">
+        <button onclick="changeLastSectionColor()">Change Last Section Background</button>
+    </div>
+    <section>
+        <h2>Section 1</h2>
+        <p>This is the first section.</p>
+    </section>
+    <section>
+        <h2>Section 2</h2>
+        <p>This is the middle section.</p>
+    </section>
+    <section>
+        <h2>Section 3 (Target)</h2>
+        <p>Only this section's background will change.</p>
+    </section>
+    <script>
+        function changeLastSectionColor() {
+            const sections = document.querySelectorAll('section');
+            const lastSection = sections[sections.length - 1];
+            if (lastSection) {
+                const randomColor = `hsl(${Math.floor(Math.random() * 360)}, 70%, 80%)`;
+                lastSection.style.backgroundColor = randomColor;
+            }
+        }
+    </script><hr>
+    <h3>Task-7</h3>
+<div class="input-group">
+        <label for="textInput">Enter text:</label><br>
+        <input type="text" id="textInput" placeholder="Start typing...">
+    </div>    
+    <div class="counter">
+        Character count: <span id="charCount">0</span>
+    </div>
+    <script>
+        const inputField = document.getElementById('textInput');
+        const countDisplay = document.getElementById('charCount');
+        inputField.addEventListener('input', () => {
+            const currentLength = inputField.value.length;
+            countDisplay.textContent = currentLength;
+        });
+    </script><hr>
+    <h3>Task-8</h3>
+       <ul id="myList">
+        <li>First Item</li>
+        <li>Second Item</li>
+        <li>Third Item</li>
+        <li>Last Item (Target)</li>
+    </ul>
+    <button onclick="hideLastItem()">Hide Last Item</button>
+    <script>
+        function hideLastItem() {
+            const lastItem = document.querySelector('#myList li:not([hidden]):last-child');            
+            if (lastItem) {
+                lastItem.hidden = true;
+            } else {
+                alert("No more visible items to hide!");
+            }
+        }
+    </script><hr>
+    <h3>Task-8</h3>
+     <div class="display-box">
+        <h2>Window Width</h2>
+        <p><span id="width-value">0</span> px</p>
+        <p>Resize your browser to see it change.</p>
+    </div>
+    <script>
+        const widthDisplay = document.getElementById('width-value');
+        function updateWidth() {
+            const width = window.innerWidth;
+            widthDisplay.textContent = width;
+        }
+        updateWidth();
+        window.addEventListener('resize', updateWidth);
+    </script><hr>
+<h3>Task-9</h3>
+<ul id="myList">
+  <li>Item 1</li>
+  <li>Item 2</li>
+  <li>Item 3</li>
+</ul>
+<button onclick="hideLastItem()">Hide Last Item</button>
+<script>
+function hideLastItem() {
+  const list = document.getElementById('myList');
+  const lastItem = list.lastElementChild;
+  
+  if (lastItem) {
+    lastItem.style.display = 'none';
+  }
+}
+</script><hr>
+<h3>Task-10</h3>
+ <h2>Dynamic Window Width</h2>
+  <p>The current width is: <span id="widthDisplay">0</span>px</p>
+
+  <script>
+    const display = document.getElementById('widthDisplay');
+
+    function updateWidth() {
+          const width = window.innerWidth; 
+      display.textContent = width;
+    }
+    window.addEventListener('resize', updateWidth);
+    updateWidth();
+  </script><hr>
+  <h3>Task-11</h3>
+  <p id="textParagraph">
+    This is a paragraph where the line height will change.<br>
+    The spacing between these lines is currently default.<br>
+    Click the button to increase the spacing.
+  </p>
+  <button onclick="changeLineHeight()">Increase Line Height</button>
+
+  <script>
+    function changeLineHeight() {
+      const paragraph = document.getElementById('textParagraph');
+            paragraph.style.lineHeight = "2.5";
+    }
+  </script><hr>
+  <h3>Task-12</h3>
+ <label for="numInput">Type something:</label>
+  <input type="text" id="numInput" placeholder="Press a number...">
+  
+  <p id="message" style="color: blue; font-weight: bold;"></p>
+
+  <script>
+    const inputField = document.getElementById('numInput');
+    const messageDisplay = document.getElementById('message');
+
+    inputField.addEventListener('keydown', (event) => {
+    
+      if (event.key >= '0' && event.key <= '9') {
+        messageDisplay.textContent = `You pressed the number: ${event.key}`;
+        setTimeout(() => {
+          messageDisplay.textContent = '';
+        }, 2000);
+      } else {
+        messageDisplay.textContent = '';
+      }
+    });
+  </script><hr>
+  <h3>Task-13</h3>
+  <a href="#">First Link</a><br>
+  <a href="#">Second Link</a><br>
+  <p>Some normal text.</p>
+  <a href="#">Third Link</a><br><br>
+
+  <button onclick="changeLinkStyle()">Change All Links</button>
+
+  <script>
+    function changeLinkStyle() {
+   
+      const links = document.querySelectorAll('a');
+
+      links.forEach(link => {   
+        link.style.fontStyle = 'italic';  
+        link.style.fontFamily = 'serif';
+        link.style.fontWeight = 'bold';
+      });
+    }
+  </script><hr>
+  <h3>Task-14</h3>
+   <h3>Radio Button Count</h3>
+  
+  <form>
+    <label><input type="radio" name="option" value="1"> Choice 1</label><br>
+    <label><input type="radio" name="option" value="2"> Choice 2</label><br>
+    <label><input type="radio" name="other" value="3"> Choice 3</label>
+  </form>
+
+  <button onclick="countRadios()">Display Count</button>
+  <p id="resultCount"></p>
+
+  <script>
+    function countRadios() {
+  
+      const radioButtons = document.querySelectorAll('input[type="radio"]');
+ 
+      const count = radioButtons.length;
+      
+      document.getElementById('resultCount').textContent = `Total radio buttons: ${count}`;
+    }
+  </script><hr>
+  <h3>Task-15</h3>
+   <div style="min-height: 80vh;">
+    <h1>Main Content Area</h1>
+    <p>Scroll down or click the button to hide/show the footer.</p>
+    <button id="toggleBtn" onclick="toggleFooter()">Hide Footer</button>
+  </div>
+
+  <footer id="siteFooter" style="background: #333; color: white; padding: 20px;">
+    <p>&copy; 2026 Your Company. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function toggleFooter() {
+      const footer = document.getElementById('siteFooter');
+      const btn = document.getElementById('toggleBtn');
+      if (footer.style.display === 'none') {
+        footer.style.display = 'block'; 
+        btn.textContent = 'Hide Footer';
+      } else {
+        footer.style.display = 'none';  
+        btn.textContent = 'Show Footer';
+      }
+    }
+  </script><hr>
+  <h3>Task-16</h3>
+   <h3>Contact Form</h3>
+  <form id="myForm">
+    <input type="text" placeholder="Enter Name" required><br><br>
+    <button type="submit">Submit Form</button>
+  </form>
+
+  <p id="statusMessage" style="color: red;"></p>
+
+  <script>
+    const form = document.getElementById('myForm');
+    const status = document.getElementById('statusMessage');
+    form.addEventListener('submit', function(event) {
+
+      event.preventDefault();
+      status.textContent = "Submission has been disabled for this form.";
+      
+      console.log("Form submission prevented successfully.");
+    });
+  </script><hr>
+  <h3>Task-17</h3>
+  <div id="colorDiv" style="width: 200px; height: 100px; border: 5px solid black; margin-bottom: 10px;">
+    Target Div
+  </div>
+
+  <button onclick="changeBorderColor()">Change Border Color</button>
+
+  <script>
+    function changeBorderColor() {
+      const randomColor = "#" + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
+      const myDiv = document.getElementById('colorDiv');
+      myDiv.style.borderColor = randomColor;
+    }
+  </script><hr>
+  <h3>Task-18</h3>
+  <h3>Web Protocol Information</h3>
+  <p>The current protocol is: <b id="protocolDisplay">Detecting...</b></p>
+  <script>
+    const currentProtocol = window.location.protocol;
+    document.getElementById('protocolDisplay').textContent = currentProtocol;
+  </script><hr>
+  <h3>Task-19</h3>
+  <h2>Text Feedback Form</h2>
+  <textarea rows="4" cols="30">First message...</textarea><br>
+  <textarea rows="4" cols="30">Second message...</textarea><br>
+  <textarea rows="4" cols="30">Third message...</textarea><br><br>
+  <button onclick="clearAllTextareas()">Clear All Textareas</button>
+  <script>
+    function clearAllTextareas() {    
+      const textareas = document.querySelectorAll('textarea');
+      textareas.forEach(textarea => {
+        textarea.value = '';
+      });
+    }
+  </script><hr>
+  <h3>Task-20</h3>
+  <p id="targetText">this text is originally in lowercase.</p>
+
+  <button onclick="transformText('uppercase')">UPPERCASE</button>
+  <button onclick="transformText('lowercase')">lowercase</button>
+  <button onclick="transformText('capitalize')">Capitalize Words</button>
+  <button onclick="transformText('none')">Reset</button>
+
+  <script>
+    function transformText(variant) {
+  
+      const para = document.getElementById('targetText');
+      para.style.textTransform = variant;
+    }
+  </script><hr>
+  <h3>Task-21</h3>
+    <header id="siteHeader" style="background-color: #f1f1f1; padding: 20px; text-align: center;">
+    <h1>Welcome to My Website</h1>
+  </header>
+
+  <main style="padding: 20px;">
+    <p>Click the button below to change the header color.</p>
+    <button onclick="changeHeaderColor()">Change Header Background</button>
+  </main>
+
+  <script>
+    function changeHeaderColor() {
+         const header = document.getElementById('siteHeader');
+       if (header.style.backgroundColor === 'rgb(241, 241, 241)') {
+        header.style.backgroundColor = '#4BD4DE'; 
+      } else {
+        header.style.backgroundColor = '#f1f1f1'; 
+      }
+    }
+  </script><hr>
+  <h3>Task-22</h3>
+  <h3>List Item Counter</h3>
+
+  <ul id="firstList">
+    <li>Coffee</li>
+    <li>Tea</li>
+  </ul>
+
+  <ol id="secondList">
+    <li>First Steps</li>
+    <li>Final Review</li>
+  </ol>
+
+  <p>Total list items on this page: <b id="totalCount">0</b></p>
+  <button onclick="countAllListItems()">Update Count</button>
+
+  <script>
+    function countAllListItems() {
+     
+      const allItems = document.querySelectorAll('li');
+      const total = allItems.length;
+      document.getElementById('totalCount').textContent = total;
+    }
+  </script><hr>
+  <h3>Task-23</h3>
+   <h3>Caps Lock Detection</h3>
+  
+  <input type="password" id="passInput" placeholder="Enter password...">
+  <p id="capsWarning" style="display: none; color: red; font-weight: bold;">
+    WARNING: Caps Lock is ON!
+  </p>
+
+  <script>
+    const inputField = document.getElementById('passInput');
+    const warningText = document.getElementById('capsWarning');
+    inputField.addEventListener('keyup', (event) => {
+      if (event.getModifierState("CapsLock")) {
+        warningText.style.display = 'block';
+      } else {
+        warningText.style.display = 'none';
+      }
+    });
+  </script><hr>
+  <h3>Task-24</h3>
+   <h2>Button Management</h2>
+  
+  <button>Action Button 1</button>
+  <button>Action Button 2</button>
+  <button>Action Button 3</button>
+  <br><br>
+  <button onclick="hideAllButtons()" style="background-color: #ff4d4d; color: white;">
+    Hide All Buttons
+  </button>
+
+  <script>
+    function hideAllButtons() {
+         const buttons = document.querySelectorAll('button');
+      buttons.forEach(btn => {
+        btn.style.display = 'none';
+      });
+    }
+  </script><hr>
+  <h3>Task-25</h3>
+   <h1>Double-click anywhere!</h1>
+  <p id="statusMsg" style="color: darkgreen; font-weight: bold;"></p>
+
+  <script>  
+    document.addEventListener('dblclick', (event) => {
+      const status = document.getElementById('statusMsg');
+      status.textContent = `Double-click detected at: X:${event.clientX}, Y:${event.clientY}`;
+       setTimeout(() => {
+        status.textContent = '';
+      }, 3000);
+    });
+  </script><hr>
+  <h3>Task-26</h3>
+  <form id="lowercaseForm">
+    <label for="username">Lowercase Username:</label>
+    <!-- HTML5 pattern for lowercase only [a-z] -->
+    <input type="text" id="username" name="username" 
+           pattern="[a-z]+" 
+           title="Please enter lowercase letters only." 
+           required>
+    
+    <button type="submit">Submit</button>
+  </form>
+
+  <p id="errorMessage" style="color: red;"></p>
+
+  <script>
+    const inputField = document.getElementById('username');
+    const errorMessage = document.getElementById('errorMessage');
+    inputField.addEventListener('input', (event) => {
+      const value = event.target.value;
+      if (/[^a-z]/.test(value)) {
+        errorMessage.textContent = "Only lowercase letters (a-z) are permitted.";
+
+        event.target.value = value.replace(/[^a-z]/g, '');
+      } else {
+        errorMessage.textContent = "";
+      }
+    });
+  </script><hr>
+<h3>Task-27</h3>
+ <h3>Local Storage Saver</h3>
+  
+  <input type="text" id="userInput" placeholder="Type something to save...">
+  <button onclick="saveToStorage()">Save Text</button>
+  <button onclick="clearStorage()" style="color: red;">Clear</button>
+
+  <p id="status"></p>
+
+  <script>
+    const inputField = document.getElementById('userInput');
+    const statusText = document.getElementById('status');
+    function saveToStorage() {
+      const value = inputField.value;
+      
+      if (value) {
+           localStorage.setItem('savedNote', value);
+        statusText.textContent = "Successfully saved to local storage!";
+        statusText.style.color = "green";
+      } else {
+        statusText.textContent = "Please enter text before saving.";
+        statusText.style.color = "orange";
+      }
+    }
+    function clearStorage() {
+      localStorage.removeItem('savedNote');
+      inputField.value = '';
+      statusText.textContent = "Storage cleared.";
+      statusText.style.color = "red";
+    }
+    window.onload = () => {
+      const savedData = localStorage.getItem('savedNote');
+      if (savedData) {
+        inputField.value = savedData;
+        statusText.textContent = "Restored last saved entry.";
+      }
+    };
+  </script><hr>
+  <h3>Task-28</h3>
+   <h3>Visibility Counter</h3>
+  
+  <div>Visible Box</div>
+  <div style="display: none;">Hidden by Display None</div>
+  <div style="visibility: hidden;">Hidden by Visibility Hidden</div>
+  <div style="opacity: 0;">Hidden by Opacity 0</div>
+
+  <p>Total visible elements: <b id="visibleCount">0</b></p>
+  <button onclick="countVisibleElements()">Count Visible Elements</button>
+
+  <script>
+    function countVisibleElements() {
+        const allElements = document.querySelectorAll('*');
+      let visibleCount = 0;
+
+      allElements.forEach(el => {
+            if (el.checkVisibility({ 
+          opacityProperty: true, 
+          visibilityProperty: true 
+        })) {
+          visibleCount++;
+        }
+      });
+
+      document.getElementById('visibleCount').textContent = visibleCount;
+    }
+  </script><hr>
+  <h3>Task-29</h3>
+   <h3>Input Management</h3>
+  
+  <input type="text" placeholder="First Name"><br><br>
+  <input type="email" placeholder="Email Address"><br><br>
+  <input type="password" placeholder="Password"><br><br>
+
+  <button onclick="toggleInputOutlines()">Toggle All Outlines</button>
+
+  <script>
+    function toggleInputOutlines() {
+   
+      const inputs = document.querySelectorAll('input');
+
+      inputs.forEach(input => {
+       
+        if (input.style.outline === "" || input.style.outline === "none") {
+          input.style.outline = "3px solid #4BD4DE"; 
+          input.style.outlineOffset = "2px";
+        } else {
+          input.style.outline = "none";
+        }
+      });
+    }
+  </script><hr>
+  <h3>Task-30</h3>
+   <h3>Visit Counter</h3>
+  <p>You have visited this page <b id="visitCount">0</b> times.</p>
+  
+  <button onclick="resetVisits()">Reset Counter</button>
+
+  <script>
+    function trackVisits() {
+      const display = document.getElementById('visitCount');
+        let visits = Number(localStorage.getItem('page_visits')) || 0;
+      visits++;
+      localStorage.setItem('page_visits', visits);
+      display.textContent = visits;
+    }
+
+    function resetVisits() {
+      localStorage.removeItem('page_visits');
+      location.reload(); 
+    }
+    trackVisits();
+  </script><hr>
+</body>
+</html>
